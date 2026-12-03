@@ -1,0 +1,54 @@
+body {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: system-ui, sans-serif;
+  line-height: 1.4;
+}
+
+a { color: inherit; }
+sup { line-height: 0; }
+sup a { text-decoration: none; }
+button { font: inherit; margin-bottom: 1.5rem; }
+p, ul { margin: 0 0 0.5rem; }
+ol { font-size: 0.85em; overflow-wrap: anywhere; }
+
+table {
+  width: 100%;
+  margin-bottom: 1.5rem;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.9em;
+}
+
+th, td {
+  padding: 0.5rem;
+  border: 1px solid;
+  text-align: left;
+  vertical-align: top;
+}
+
+thead td { border: 0; }
+
+/* guide.js adds .stacked when a table is too narrow for its columns:
+   each issue becomes a heading followed by every candidate's entry. */
+@media screen {
+  .stacked, .stacked thead, .stacked tbody, .stacked tr, .stacked th, .stacked td {
+    display: block;
+  }
+  .stacked { font-size: 1em; }
+  .stacked thead td { display: none; }
+  .stacked thead th { padding: 0; border: 0; }
+  .stacked tr { margin-bottom: 1.5rem; }
+  .stacked tbody th { padding: 0 0 0.25rem; border-width: 0 0 2px; }
+  .stacked td { padding: 0.5rem 0; border-width: 0 0 1px; }
+  .stacked td::before { content: attr(data-label); display: block; font-weight: bold; }
+}
+
+@page { size: landscape; margin: 0.5in; }
+
+@media print {
+  body { padding: 0; font-size: 8pt; }
+  nav, button { display: none; }
+  a { text-decoration: none; }
+}
